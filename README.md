@@ -6,6 +6,16 @@ WiseReceipt is a web application that helps users track their spending by scanni
 
 **JavaScript · HTML · CSS · Tesseract.js · Vite · Vercel**
 
+## Why I Built WiseReceipt
+
+As a university student, I found it difficult to keep track of my day-to-day spending and stay within my budget. Small purchases, such as groceries, coffee and eating out, would gradually add up, and I often lost track of where my money was going.
+
+I realized that many other students face the same challenge. I wanted to build a simple tool that would make tracking expenses easier without having to manually record every purchase in a spreadsheet.
+
+This led me to develop WiseReceipt. By combining receipt scanning with automatic categorization and spending summaries, I created an application that helps users understand their spending habits and make more informed budgeting decisions.
+
+Building WiseReceipt also gave me the opportunity to explore optical character recognition (OCR), JavaScript data processing, browser-based storage and web deployment.
+
 ## Features
 
 - Scan receipt images using Optical Character Recognition (OCR).
