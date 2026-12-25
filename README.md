@@ -1,36 +1,132 @@
-# Receiptwise
+# WiseReceipt
 
-A browser-based receipt scanner and expense tracker. Upload a photo, extract the store and total with OCR, review the result, and save an expense under a suggested category. Includes monthly and lifetime totals, spending breakdown, store search, category filter, deletion, and CSV export.
+WiseReceipt is a web application that helps users track their spending by scanning receipts, categorizing purchases and visualizing expenses over time.
 
-## Run locally
+**[Try the Live Demo](https://wise-receipt-livid.vercel.app/)**
 
-Install [Node.js](https://nodejs.org/) 20.19+ or 22.12+, then open this folder in VS Code. In its terminal:
+**JavaScript · HTML · CSS · Tesseract.js · Vite · Vercel**
+
+## Features
+
+- Scan receipt images using Optical Character Recognition (OCR).
+- Automatically extract store names and purchase totals when recognized.
+- Suggest spending categories based on the merchant.
+- Review and correct receipt information before saving.
+- Track monthly and all-time spending.
+- Visualize spending by category.
+- Search and filter previous expenses.
+- Export expense history as a CSV file.
+- Save expenses locally using browser storage.
+
+## Screenshots
+
+### Spending Dashboard
+
+View monthly spending, total expenses and a visual breakdown of purchases by category.
+
+![Spending Dashboard](screenshots/dashboard.webp)
+
+### Receipt Scanning
+
+Upload a receipt image and extract purchase information using OCR directly in the browser.
+
+![Receipt Scanning](screenshots/preview.webp)
+
+### Reviewing Receipt Details
+
+Review the store name, purchase amount, date and category before saving. Users can manually correct information when the OCR engine cannot confidently identify a value.
+
+![Receipt Review](screenshots/review.webp)
+
+### Expense History
+
+Browse previous purchases, search by store, filter expenses by category and export records as a CSV file.
+
+![Expense History](screenshots/history.webp)
+
+## Technologies Used
+
+| Technology | Purpose |
+|---|---|
+| JavaScript | Application logic and expense management |
+| HTML | Application structure |
+| CSS | Styling and responsive layout |
+| Tesseract.js | Optical Character Recognition |
+| LocalStorage | Persistent browser-based expense storage |
+| Vite | Development server and production builds |
+| Vercel | Deployment and hosting |
+
+## How It Works
+
+1. Upload a receipt in JPG, PNG or WebP format.
+2. Tesseract.js extracts text from the receipt image.
+3. JavaScript processes the extracted text to identify the merchant and purchase total.
+4. The application suggests a spending category based on the merchant.
+5. The user reviews and saves the expense.
+6. The dashboard updates automatically to reflect the new purchase.
+
+## Running Locally
+
+### Prerequisites
+
+- Node.js 20.19+ or 22.12+
+- npm
+
+### Installation
+
+Clone the repository.
 
 ```bash
-npm.cmd install
-npm.cmd run dev
+git clone https://github.com/RamiB17/WiseReceipt.git
 ```
 
-Open the local URL shown in the terminal. Run `npm run build` to check the production build.
+Navigate to the project directory.
 
-## How it works
+```bash
+cd WiseReceipt
+```
 
-- Tesseract.js reads image text in the browser. Its language/engine files may need to download on the first scan, so scanning needs an internet connection initially.
-- `src/receipt.js` matches known merchant names, finds lines marked TOTAL, and extracts the amount. Store-based categories are suggestions, not item-level classifications. Edit `MERCHANTS` to add more stores.
-- Review and correct the store, amount, category, and date before clicking **Save expense**. Walmart is suggested as Groceries, but a purchase there might belong to Shopping; the user decides.
-- Expenses are saved in this browser's localStorage in CAD. Receipt photos and extracted text are not saved. There is no account or cross-device sync. Clear browser storage and the expenses disappear, so export CSV for a backup.
+Install dependencies.
 
-## Files
+```bash
+npm install
+```
 
-- `src/main.js` — interface, OCR, history, local storage, CSV
-- `src/receipt.js` — merchant matching and receipt parsing
-- `src/style.css` — responsive styling
-- `src/receipt.test.js` — parser checks
+Start the development server.
 
-## Try it
+```bash
+npm run dev
+```
 
-Upload a clear, upright image of a receipt with a visible TOTAL line. Check the store and total before saving. Try receipts from different stores, then search, filter, export, and delete an expense. You can also add an expense without a photo.
+Open the local URL displayed in the terminal.
 
-## Known limitations
+## Testing
 
-OCR can fail on blurry or unusual receipts. The parser picks the last clearly labeled total and may need manual correction. Dates are entered by the user. A local browser version is good for a portfolio demo; accounts, database sync, and richer item-level classification could be added later.
+The project includes unit tests for receipt parsing and merchant categorization.
+
+```bash
+node --test src/receipt.test.js
+```
+
+The tests cover the following scenarios.
+
+- Distinguishing purchase totals from subtotals.
+- Recognizing amounts due.
+- Handling receipts with missing totals.
+- Categorizing unknown merchants.
+
+## Privacy and Data Storage
+
+Receipt processing takes place directly in the browser. Expense records are stored locally using LocalStorage, and receipt images are not permanently saved by the application.
+
+No account is required.
+
+## Limitations
+
+- OCR accuracy depends on receipt quality, lighting and formatting.
+- Some receipts require manual corrections.
+- Expense records are stored locally and do not synchronize across devices.
+
+## Author
+
+Developed by [Rami Badran](https://github.com/RamiB17)
