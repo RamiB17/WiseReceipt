@@ -34,25 +34,25 @@ Building WiseReceipt also gave me the opportunity to explore optical character r
 
 View monthly spending, total expenses and a visual breakdown of purchases by category.
 
-![Spending Dashboard](screenshots/dashboard.webp)
+![Spending Dashboard](dashboard.webp)
 
 ### Receipt Scanning
 
 Upload a receipt image and extract purchase information using OCR directly in the browser.
 
-![Receipt Scanning](screenshots/preview.webp)
+![Receipt Scanning](preview.webp)
 
 ### Reviewing Receipt Details
 
-Review the store name, purchase amount, date and category before saving. Users can manually correct information when the OCR engine cannot confidently identify a value.
+Review and correct the store name, purchase amount, date and category before saving.
 
-![Receipt Review](screenshots/review.webp)
+![Receipt Review](review.webp)
 
 ### Expense History
 
 Browse previous purchases, search by store, filter expenses by category and export records as a CSV file.
 
-![Expense History](screenshots/history.webp)
+![Expense History](history.webp)
 
 ## Technologies Used
 
